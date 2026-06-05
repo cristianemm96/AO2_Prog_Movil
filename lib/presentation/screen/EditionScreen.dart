@@ -16,8 +16,7 @@ class _EditionScreenState extends State<EditionScreen> {
   TextEditingController nombreController = TextEditingController();
   TextEditingController apellidoController = TextEditingController();
   TextEditingController telefonoController = TextEditingController();
-  TextEditingController domicilioController = TextEditingController();
-  String? _generoSeleccionado;
+  TextEditingController emailController = TextEditingController();
 
   late Contacto contacto;
   bool _isInitialized = false;
@@ -30,8 +29,7 @@ class _EditionScreenState extends State<EditionScreen> {
       nombreController.text = contacto.nombreContacto;
       apellidoController.text = contacto.apellidoContacto;
       telefonoController.text = contacto.telefonoContacto;
-      domicilioController.text = contacto.direccionContacto;
-      _generoSeleccionado = contacto.generoContacto;
+      emailController.text = contacto.emailContacto;
       _isInitialized = true;
     }
   }
@@ -41,7 +39,7 @@ class _EditionScreenState extends State<EditionScreen> {
     nombreController.dispose();
     apellidoController.dispose();
     telefonoController.dispose();
-    domicilioController.dispose();
+    emailController.dispose();
     super.dispose();
   }
 
@@ -65,39 +63,16 @@ class _EditionScreenState extends State<EditionScreen> {
                 labelText: 'Telefono',
               ),
               InputFormField(
-                controller: domicilioController,
-                labelText: 'Direccion',
+                controller: emailController,
+                labelText: 'Email',
               ),
-              RadioGroup<String>(
-                groupValue: _generoSeleccionado,
-                onChanged: (String? value) {
-                  setState(() {
-                    _generoSeleccionado = value;
-                  });
-                },
-                child: Column(
-                  children: [
-                    Text('Genero:'),
-                    RadioListTile(
-                      value: 'masculino',
-                      title: const Text('Masculino'),
-                      activeColor: Colors.blue,
-                    ),
-                    RadioListTile(
-                      value: 'femenino',
-                      title: const Text('Femenino'),
-                      activeColor: Colors.blue,
-                    ),
-                  ],
-                ),
-              ),
+              
               ElevatedButton(
                 onPressed: () {
                   contacto.nombreContacto = nombreController.text;
                   contacto.apellidoContacto = apellidoController.text;
                   contacto.telefonoContacto = telefonoController.text;
-                  contacto.direccionContacto = domicilioController.text;
-                  contacto.generoContacto = _generoSeleccionado!;
+                  contacto.emailContacto = emailController.text;
                   context.read<ContactosProvider>().actualizarContacto(
                     contacto,
                   );

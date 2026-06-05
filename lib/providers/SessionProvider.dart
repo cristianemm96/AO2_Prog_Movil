@@ -1,29 +1,29 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_application_1/dio_config/AuthService.dart';
+import 'package:flutter_application_1/providers/ContactosProvider.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SessionProvider extends ChangeNotifier {
-  String? _email;
-  String? _password;
+  String? _token;
   bool _isSplashCompleted = false;
-  String? get email => _email;
-  String? get password => _password;
+  String? get token => _token;
 
   bool get haySesionActiva {
-  return _email != null && _password != null && 
-         _email!.trim().isNotEmpty && 
-         _password!.trim().isNotEmpty;
-}
+    return _token!=null;
+  }
+
   bool get isSplashCompleted => _isSplashCompleted;
 
   SessionProvider();
 
-  Future<void> iniciarSesion(String email, String password) async {
-    final pref = await SharedPreferences.getInstance();
-    pref.setString('email', email);
-    pref.setString('password', password);
-    _email = email;
-    _password = password;
-    notifyListeners();
+  Future<void> iniciarSesion(String user, String password) async {
+    final respuesta = await Authservice().login(user, password);
+    if (respuesta) {
+      final pref = await SharedPreferences.getInstance();
+      _token = pref.getString("jwt_token");
+      notifyListeners();
+    }
   }
 
   void splashCompleted() {
@@ -32,19 +32,24 @@ class SessionProvider extends ChangeNotifier {
   }
 
   Future<void> cerrarSesion() async {
-    _email = '';
-    _password = '';
-    (await SharedPreferences.getInstance()).remove('email');
-    (await SharedPreferences.getInstance()).remove('password');
+    await Authservice().logout();
     notifyListeners();
   }
 
-  Future<void> cargarSesion() async {
+  Future<void> cargarSesion(BuildContext context) async {
     final pref = await SharedPreferences.getInstance();
-    _email = pref.getString('email') ?? '';
-    _password = pref.getString('password') ?? '';
+    _token = pref.getString('jwt_token');
+    if (_token != null && _token!.isNotEmpty) {
+      if (context.mounted) {
+        await context.read<ContactosProvider>().cargarContactos();
+      }
+    }
     splashCompleted();
-
     notifyListeners();
+  }
+
+  Future<bool> registrar(String usuario, String password) async{
+    final resultado = await Authservice().registrar(usuario, password);
+    return resultado;
   }
 }

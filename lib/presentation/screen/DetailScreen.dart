@@ -38,14 +38,8 @@ class _DetailScreenState extends State<DetailScreen> {
             SizedBox(height: 10),
             Divider(),
             ContactoInfoRow(
-              icono: (Icons.home),
-              texto: contacto.direccionContacto,
-            ),
-            SizedBox(height: 10),
-            Divider(),
-            ContactoInfoRow(
-              icono: (Icons.person_3_rounded),
-              texto: contacto.generoContacto,
+              icono: (Icons.email),
+              texto: contacto.emailContacto,
             ),
             SizedBox(height: 20),
             Divider(),

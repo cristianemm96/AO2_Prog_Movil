@@ -17,7 +17,6 @@ class IndexAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-
       backgroundColor: Colors.blueAccent,
       title: Padding(
         padding: const EdgeInsets.only(top: 8.0),

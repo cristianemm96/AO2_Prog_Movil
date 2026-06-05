@@ -11,33 +11,26 @@ class IndexScreen extends StatefulWidget {
 
   @override
   State<IndexScreen> createState() => _IndexScreenState();
-
-  
 }
 
 class _IndexScreenState extends State<IndexScreen> {
   final TextEditingController _controller = TextEditingController();
   void _handleLogout(BuildContext appbarContext) async {
-  //Eliminar la IndexScreen cuando se cierra la sesion
-  Navigator.pop(appbarContext); 
-  await Future.delayed(Duration(milliseconds: 10)); 
-  Navigator.of(context).pushNamedAndRemoveUntil(
-    Routes.loginRoute, 
-    (Route<dynamic> route) => false,
-  );
-  
-  await Future.delayed(Duration(milliseconds: 50)); 
-  await context.read<SessionProvider>().cerrarSesion();
-}
+    //Eliminar la IndexScreen cuando se cierra la sesion
+    Navigator.pop(appbarContext);
+    await Future.delayed(Duration(milliseconds: 10));
+    Navigator.of(context).pushNamedAndRemoveUntil(
+      Routes.loginRoute,
+      (Route<dynamic> route) => false,
+    );
+
+    await Future.delayed(Duration(milliseconds: 50));
+    await context.read<SessionProvider>().cerrarSesion();
+  }
 
   @override
   void initState() {
     super.initState();
-    Future.microtask(() {
-      if (mounted) {
-        context.read<ContactosProvider>().cargarContactos();
-      }
-    });
     _controller.addListener(() {
       setState(() {});
     });
@@ -55,7 +48,10 @@ class _IndexScreenState extends State<IndexScreen> {
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(70),
-        child: IndexAppBar(controller: _controller, onLogout: (ctx) => _handleLogout(ctx)),
+        child: IndexAppBar(
+          controller: _controller,
+          onLogout: (ctx) => _handleLogout(ctx),
+        ),
       ),
       body: contactosFiltrados.isEmpty
           ? Column(

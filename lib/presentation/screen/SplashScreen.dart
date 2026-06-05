@@ -32,7 +32,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
   
   void cargarVariablesApp() async{
-    final dataLoading = context.read<SessionProvider>().cargarSesion();
+    final dataLoading = context.read<SessionProvider>().cargarSesion(context);
     final minDuration = Future.delayed(const Duration(seconds: 2));
 
     await Future.wait([

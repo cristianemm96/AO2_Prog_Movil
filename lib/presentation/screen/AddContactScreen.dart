@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/class/Contacto.dart';
 import 'package:flutter_application_1/providers/ContactosProvider.dart';
+import 'package:flutter_application_1/routes/Routes.dart';
 import 'package:flutter_application_1/widgets/forms/InputFormField.dart';
 import 'package:provider/provider.dart';
 
@@ -15,8 +16,7 @@ class _AddContactScreen extends State<AddContactScreen> {
   final TextEditingController nombre = TextEditingController();
   final TextEditingController apellido = TextEditingController();
   final TextEditingController telefono = TextEditingController();
-  final TextEditingController domicilio = TextEditingController();
-  String? _generoSeleccionado = "masculino";
+  final TextEditingController email = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +36,7 @@ class _AddContactScreen extends State<AddContactScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: const Text('Contacto agregado')),
               );
-              Navigator.pop(context);
+              Navigator.pushNamed(context, Routes.indexRoute);
               }else{
                 ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: const Text('Nombre, apellido, o telefono, no pueden estar vacíos.')),
@@ -57,34 +57,7 @@ class _AddContactScreen extends State<AddContactScreen> {
             InputFormField(controller: nombre, labelText: 'Nombre'),
             InputFormField(controller: apellido, labelText: 'Apellido'),
             InputFormField(controller: telefono, labelText: 'Telefono'),
-            InputFormField(controller: domicilio, labelText: 'Direccion'),
-            Column(
-              children: [
-                Text('Genero:'),
-                RadioGroup<String>(
-                  groupValue: _generoSeleccionado,
-                  onChanged: (String? value) {
-                    setState(() {
-                      _generoSeleccionado = value;
-                    });
-                  },
-                  child: Column(
-                    children: [
-                      RadioListTile(
-                        value: 'masculino',
-                        title: const Text('Masculino'),
-                        activeColor: Colors.blue,
-                      ),
-                      RadioListTile(
-                        value: 'femenino',
-                        title: const Text('Femenino'),
-                        activeColor: Colors.blue,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+            InputFormField(controller: email, labelText: 'Email'),
           ],
         ),
       ),
@@ -96,8 +69,7 @@ class _AddContactScreen extends State<AddContactScreen> {
                 nombre: nombre.text,
                 apellido: apellido.text,
                 telefono: telefono.text,
-                direccion: domicilio.text,
-                genero: _generoSeleccionado,
+                email: email.text,
               );
   }
 }

@@ -3,23 +3,20 @@ class Contacto {
   String _nombre;
   String _apellido;
   String _telefono;
-  String _direccion;
+  String _email;
   String? icon;
-  String _genero;
 
   Contacto({
     int? id,
     required nombre,
     required apellido,
     required telefono,
-    required direccion,
-    required genero,
+    required email,
   }) : _id = id,
        _nombre = nombre,
        _apellido = apellido,
        _telefono = telefono,
-       _direccion = direccion,
-       _genero = genero;
+       _email = email;
 
   int? get idContacto => _id;
   // ignore: unnecessary_getters_setters
@@ -29,23 +26,30 @@ class Contacto {
   // ignore: unnecessary_getters_setters
   String get telefonoContacto => _telefono;
   // ignore: unnecessary_getters_setters
-  String get direccionContacto => _direccion;
-  String get generoContacto => _genero;
+  String get emailContacto => _email;
 
   set idContacto(int id) => _id = id;
   set nombreContacto(String nombre) => _nombre = nombre;
   set apellidoContacto(String apellido) => _apellido = apellido;
   set telefonoContacto(String telefono) => _telefono = telefono;
-  set direccionContacto(String direccion) => _direccion = direccion;
-  set generoContacto(String genero) => _genero = genero;
+  set emailContacto(String email) => _email = email;
 
-  Map<String, dynamic> toMap() =>{
-    "id": _id,
-    "nombre" : _nombre,
-    "apellido": _apellido,
-    "telefono": _telefono,
-    "direccion": _direccion,
-    "icon": "2",
-    "genero": _genero
-  };
+  factory Contacto.fromJson(Map<String, dynamic> json) {
+    return Contacto(
+      id: json['id'] ?? json['Id'] ?? 0,
+      nombre: json['nombre'] ?? json['Nombre'] ?? '',
+      apellido: json['apellido'] ?? json['Apellido'] ?? '',
+      telefono: json['telefono'] ?? json['Telefono'],
+      email: json['email'] ?? json['Email'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'nombre': _nombre,
+      'apellido': _apellido,
+      'telefono': _telefono,
+      'email': _email,
+    };
+  }
 }
